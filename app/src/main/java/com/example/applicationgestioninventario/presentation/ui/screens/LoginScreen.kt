@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.applicationgestioninventario.R
+import com.example.applicationgestioninventario.presentation.navigation.Screen
 import com.example.applicationgestioninventario.presentation.viewmodel.LoginViewModel
 
 @Composable
@@ -57,7 +58,7 @@ import com.example.applicationgestioninventario.presentation.viewmodel.LoginView
             OutlinedTextField(
                 value = username,
                 onValueChange = {loginViewModel.setUsername(it)},
-                label = { Text("Usuario") },
+                label = { Text("Correo electronico") },
                 modifier = Modifier.fillMaxWidth()
             )
 
@@ -94,7 +95,7 @@ import com.example.applicationgestioninventario.presentation.viewmodel.LoginView
             }
             Spacer(modifier = Modifier.height(16.dp))
             TextButton(
-                onClick = {}
+                onClick = {navController.navigate(Screen.Register.route)}
             ) { Text("¿No tienes cuenta?")}
         } }
     }
